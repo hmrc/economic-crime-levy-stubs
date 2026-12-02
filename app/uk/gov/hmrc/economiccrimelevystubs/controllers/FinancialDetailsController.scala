@@ -56,6 +56,7 @@ class FinancialDetailsController @Inject() (
       case "026" => Ok(Json.toJson(FinancialStubData.financialDataSecondLateFilingPenalty()))
       case "027" => Ok(Json.toJson(FinancialStubData.financialDataFirstLatePaymentPenalty()))
       case "028" => Ok(Json.toJson(FinancialStubData.financialDataFirstLateFilingPenalty()))
+      case "036" => Ok(Json.toJson(FinancialStubData.financialDataDueObligationNoNilReturn()))
       case "400" =>
         BadRequest(
           Json.obj(

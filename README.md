@@ -23,7 +23,7 @@ to the same table):
 | leave creds empty          | New User Registering                                                                      |                                                    |
 | XMECL0000000001            | A single open obligation that is due in the future                                        |                                                    |
 | XMECL0000000002            | Two open obligations; one that is due in the future and one that is overdue               |                                                    |
-| XMECL0000000003            | A single fulfilled obligation before the due date                                         | Due obligation                                     |
+| XMECL0000000003            | A single fulfilled obligation before the due date - nil return                            | Due obligation - nil return                                     |
 | XMECL0000000004            | Two obligations; one fulfilled before the due date and one open that is due in the future | Overdue obligation                                 |
 | XMECL0000000005            | Three obligations; overdue, due and fulfilled                                             | Paid obligation                                    |
 | XMECL0000000006            | A single fulfilled obligation before the due date                                         | Partially paid obligation                          |
@@ -49,6 +49,7 @@ to the same table):
 | XMECL0000000026            |                                                                                           | Second Late Filing Penalty                         |
 | XMECL0000000027            |                                                                                           | First Late Payment Penalty                         |
 | XMECL0000000028            |                                                                                           | First Late Filing Penalty                          |
+| XMECL0000000036            | A single fulfilled obligation before the due date - no nil return| Due obligation                      |
 | XMECL0000000404            | No obligations (404)                                                                      | No financial data (404)                            |
 | XMECL0000000500            | Internal server error response (500)                                                      | Internal server error response (500)               |
 | XMECL0000000400            | Bad request response (400)                                                                | Bad request response (400)                         |

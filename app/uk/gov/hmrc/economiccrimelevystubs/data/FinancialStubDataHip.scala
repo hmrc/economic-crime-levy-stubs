@@ -17,6 +17,7 @@
 package uk.gov.hmrc.economiccrimelevystubs.data
 
 import uk.gov.hmrc.economiccrimelevystubs.models.hip._
+import uk.gov.hmrc.economiccrimelevystubs.models.integrationframework.{DocumentDetails, DocumentType, FinancialData, LineItemDetails, Totalisation}
 import uk.gov.hmrc.economiccrimelevystubs.utils.EclTaxYear._
 
 import java.time.LocalDate
@@ -72,6 +73,56 @@ object FinancialStubDataHip {
                 periodKey = Some(periodKey(previousTaxYear)),
                 periodToDate = Some(periodTo(previousTaxYear.startYear).toString),
                 netDueDate = Some(netDueDate().toString),
+                mainTransaction = Some("6220"),
+                subTransaction = Some("3410")
+              )
+            )
+          ),
+          penaltyTotals = None,
+          postingDate = Some(startYearStartOfTaxYear(currentTaxYear).toString)
+        )
+      )
+    )
+  )
+
+  def financialDataDueObligationNoNilReturn(): FinancialData = FinancialData(
+    Some(
+      Totalisation(
+        totalAccountBalance = Some(1250),
+        totalAccountOverdue = Some(1000),
+        totalBalance = Some(100),
+        totalCleared = Some(0),
+        totalCredit = Some(0),
+        totalNotYetDue = Some(250),
+        totalOverdue = Some(100)
+      )
+    ),
+    Some(
+      Seq(
+        DocumentDetails(
+          chargeReferenceNumber = Some("XMECL0000000036"),
+          contractObjectNumber = Some(contractObjectNumber),
+          contractObjectType = Some(contractObjectType),
+          documentClearedAmount = Some(8000),
+          documentOutstandingAmount = Some(28000),
+          documentTotalAmount = Some(36000),
+          documentType = Some(DocumentType.NewCharge),
+          interestAccruingAmount = Some(12.1),
+          interestPostedAmount = Some(13.12),
+          interestPostedChargeRef = Some(chargeReference),
+          issueDate = Some(startYearStartOfTaxYear(currentTaxYear).toString),
+          lineItemDetails = Some(
+            Seq(
+              LineItemDetails(
+                amount = Some(8000),
+                chargeDescription = Some("ECL Return"),
+                clearingDate = None,
+                clearingDocument = None,
+                clearingReason = None,
+                periodFromDate = Some(periodFrom(previousTaxYear.startYear).toString),
+                periodKey = Some(periodKey(previousTaxYear)),
+                periodToDate = Some(periodTo(previousTaxYear.startYear).toString),
+                netDueDate =  Some(netDueDate().toString),
                 mainTransaction = Some("6220"),
                 subTransaction = Some("3410")
               )

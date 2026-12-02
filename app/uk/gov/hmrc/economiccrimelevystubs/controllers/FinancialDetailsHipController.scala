@@ -70,6 +70,7 @@ class FinancialDetailsHipController @Inject() (
           case "027" => Created(Json.toJson(FinancialStubDataHip.financialDataFirstLatePaymentPenalty()))
           case "028" => Created(Json.toJson(FinancialStubDataHip.financialDataFirstLateFilingPenalty()))
           case "029" => Created(Json.toJson(FinancialStubDataHip.financialDataDueObligationWithPenalties()))
+          case "036" => Ok(Json.toJson(FinancialStubDataHip.financialDataDueObligationNoNilReturn()))
           // batch call
           case "030" =>
             if (requestBody.selectionCriteria.flatMap(_.dateRange).map(_.dateTo).contains(LocalDate.now.toString)) {
