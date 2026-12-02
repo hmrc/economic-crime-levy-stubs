@@ -464,6 +464,21 @@ class FinancialDetailsHipController @Inject() (
               )
             }
           case "036" => Created(Json.toJson(FinancialStubDataHip.financialDataReversalNotShown()))
+          case "037" =>
+            if (requestBody.selectionCriteria.flatMap(_.dateRange).map(_.dateTo).contains(LocalDate.now.toString)) {
+              Created(Json.toJson(FinancialStubDataHip.financialDataDueObligationNoNilReturn()))
+            } else {
+              UnprocessableEntity(
+                Json.obj(
+                  "errors" -> Json.obj(
+                    "processingDate" -> "2025-10-16T10:00:00Z",
+                    "code"           -> "018",
+                    "text"           -> "No Data Identified"
+                  )
+                )
+              )
+            }
+
           case "400" =>
             BadRequest(
               Json.obj(

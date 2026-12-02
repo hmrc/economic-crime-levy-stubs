@@ -57,6 +57,7 @@ class ObligationDataController @Inject() (
       case "024" => Ok(Json.toJson(ObligationStubData.open2026To2027Obligation()))
       case "025" => Ok(Json.toJson(ObligationStubData.openAndSubmitted2026To2027Obligation()))
       case "026" => Ok(Json.toJson(ObligationStubData.MultipleOpen2026To2027Obligation()))
+      case "037" => Ok(Json.toJson(ObligationStubData.multipleFulfilledObligations2627()))
       case "400" =>
         BadRequest(
           Json.obj(
