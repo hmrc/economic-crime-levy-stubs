@@ -84,7 +84,7 @@ object FinancialStubDataHip {
     )
   )
 
-  def financialDataDueObligationNoNilReturn(): FinancialData = FinancialData(
+  def financialDataDueObligationNoNilReturn(): FinancialDataHIP = FinancialDataHIP(
     Some(
       Totalisation(
         totalAccountBalance = Some(1250),
@@ -121,7 +121,7 @@ object FinancialStubDataHip {
                 periodFromDate = Some(periodFrom(previousTaxYear.startYear).toString),
                 periodKey = Some(periodKey(previousTaxYear)),
                 periodToDate = Some(periodTo(previousTaxYear.startYear).toString),
-                netDueDate =  Some(netDueDate().toString),
+                netDueDate = Some(netDueDate().toString),
                 mainTransaction = Some("6220"),
                 subTransaction = Some("3410")
               )

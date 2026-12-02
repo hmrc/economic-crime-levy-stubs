@@ -466,17 +466,17 @@ class FinancialDetailsHipController @Inject() (
           case "036" =>
             if (requestBody.selectionCriteria.flatMap(_.dateRange).map(_.dateTo).contains(LocalDate.now.toString)) {
               Created(Json.toJson(FinancialStubDataHip.financialDataDueObligationNoNilReturn()))
-        } else {
-        UnprocessableEntity(
-        Json.obj(
-        "errors" -> Json.obj(
-        "processingDate" -> "2026-12-16T10:00:00Z",
-        "code"           -> "036",
-        "text"           -> "No Data Identified"
-        )
-        )
-        )
-        }
+            } else {
+              UnprocessableEntity(
+                Json.obj(
+                  "errors" -> Json.obj(
+                    "processingDate" -> "2026-12-16T10:00:00Z",
+                    "code"           -> "036",
+                    "text"           -> "No Data Identified"
+                  )
+                )
+              )
+            }
 
           case "400" =>
             BadRequest(
