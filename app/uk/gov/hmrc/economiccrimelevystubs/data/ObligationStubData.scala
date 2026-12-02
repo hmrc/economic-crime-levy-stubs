@@ -310,4 +310,49 @@ object ObligationStubData {
       )
     )
   )
+
+  def multipleFulfilledObligations2627(): ObligationData = ObligationData(
+    obligations = Seq(
+      Obligation(
+        identification = None,
+        obligationDetails = Seq(
+          ObligationDetails(
+            status = Fulfilled,
+            inboundCorrespondenceFromDate = periodFrom(currentYear - 3),
+            inboundCorrespondenceToDate = periodTo(currentYear - 3),
+            inboundCorrespondenceDateReceived = Some(periodTo().plus(Period.ofDays(1))),
+            inboundCorrespondenceDueDate = dueDate(currentYear - 2),
+            periodKey = periodKey(periodFrom(currentYear - 3))
+          )
+        )
+      ),
+      Obligation(
+        identification = None,
+        obligationDetails = Seq(
+          ObligationDetails(
+            status = Fulfilled,
+            inboundCorrespondenceFromDate = periodFrom(currentYear - 2),
+            inboundCorrespondenceToDate = periodTo(currentYear - 2),
+            inboundCorrespondenceDateReceived = Some(periodTo().plus(Period.ofDays(1))),
+            inboundCorrespondenceDueDate = dueDate(currentYear - 1),
+            periodKey = periodKey(periodFrom(currentYear - 2))
+          )
+        )
+      ),
+      Obligation(
+        identification = None,
+        obligationDetails = Seq(
+          ObligationDetails(
+            status = Fulfilled,
+            inboundCorrespondenceFromDate = periodFrom(currentYear),
+            inboundCorrespondenceToDate = periodTo(currentYear),
+            inboundCorrespondenceDateReceived = Some(periodTo().plus(Period.ofDays(1))),
+            inboundCorrespondenceDueDate = dueDate(currentYear),
+            periodKey = periodKey(periodFrom(currentYear))
+          )
+        )
+      )
+    )
+  )
+
 }
