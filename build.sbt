@@ -5,7 +5,7 @@ val appName = "economic-crime-levy-stubs"
 
 lazy val root = (project in file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)
-  .disablePlugins(JUnitXmlReportPlugin) //Required to prevent https://github.com/scalatest/scalatest/issues/1427
+  .disablePlugins(JUnitXmlReportPlugin) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
   .settings(inConfig(Test)(testSettings): _*)
   .configs(IntegrationTest)
   .settings(inConfig(IntegrationTest)(itSettings): _*)
@@ -14,7 +14,7 @@ lazy val root = (project in file("."))
   .settings(scoverageSettings: _*)
   .settings(scalaCompilerOptions: _*)
   .settings(
-    scalaVersion := "2.13.16",
+    scalaVersion := "3.3.7",
     name := appName,
     RoutesKeys.routesImport ++= Seq(
       "uk.gov.hmrc.play.bootstrap.binders.RedirectUrl"

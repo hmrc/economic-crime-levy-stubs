@@ -22,18 +22,19 @@ import uk.gov.hmrc.economiccrimelevystubs.base.SpecBase
 import uk.gov.hmrc.economiccrimelevystubs.data.ReturnStubData
 import uk.gov.hmrc.economiccrimelevystubs.models.integrationframework.SubmitEclReturnResponse
 import uk.gov.hmrc.economiccrimelevystubs.services.ChargeReferenceService
+import org.mockito.Mockito.when
 
 import java.time.{Clock, Instant, ZoneId}
 import scala.concurrent.Future
 
-class ReturnControllerSpec extends SpecBase {
+class ReturnIfControllerSpec extends SpecBase {
 
   val mockChargeReferenceService: ChargeReferenceService = mock[ChargeReferenceService]
 
   private val now              = Instant.now
   private val stubClock: Clock = Clock.fixed(now, ZoneId.systemDefault)
 
-  val controller = new ReturnController(
+  val controller = new ReturnIfController(
     cc,
     mockChargeReferenceService,
     stubClock
