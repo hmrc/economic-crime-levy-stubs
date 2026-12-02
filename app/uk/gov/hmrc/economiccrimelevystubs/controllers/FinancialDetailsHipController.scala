@@ -17,10 +17,10 @@
 package uk.gov.hmrc.economiccrimelevystubs.controllers
 
 import play.api.libs.json.Json
-import play.api.mvc._
+import play.api.mvc.*
 import uk.gov.hmrc.economiccrimelevystubs.data.FinancialStubDataHip
-import uk.gov.hmrc.economiccrimelevystubs.models.hip._
-import uk.gov.hmrc.economiccrimelevystubs.models.integrationframework._
+import uk.gov.hmrc.economiccrimelevystubs.models.hip.*
+import uk.gov.hmrc.economiccrimelevystubs.models.integrationframework.*
 import uk.gov.hmrc.economiccrimelevystubs.utils.Logger.logger
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
@@ -463,20 +463,7 @@ class FinancialDetailsHipController @Inject() (
                 )
               )
             }
-          case "036" =>
-            if (requestBody.selectionCriteria.flatMap(_.dateRange).map(_.dateTo).contains(LocalDate.now.toString)) {
-              Created(Json.toJson(FinancialStubDataHip.financialDataDueObligationNoNilReturn()))
-            } else {
-              UnprocessableEntity(
-                Json.obj(
-                  "errors" -> Json.obj(
-                    "processingDate" -> "2026-12-16T10:00:00Z",
-                    "code"           -> "036",
-                    "text"           -> "No Data Identified"
-                  )
-                )
-              )
-            }
+          case "036" => Created(Json.toJson(FinancialStubDataHip.financialDataReversalNotShown()))
           case "037" =>
             if (requestBody.selectionCriteria.flatMap(_.dateRange).map(_.dateTo).contains(LocalDate.now.toString)) {
               Created(Json.toJson(FinancialStubDataHip.financialDataDueObligationNoNilReturn()))

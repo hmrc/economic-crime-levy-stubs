@@ -49,7 +49,7 @@ to the same table):
 | XMECL0000000026            | A single open 26/27 obligation and two previous year open obligations                     |                                                    |
 | XMECL0000000027            |                                                                                           | First Late Payment Penalty                         |
 | XMECL0000000028            |                                                                                           | First Late Filing Penalty                          |
-| XMECL0000000036            | A single fulfilled obligation before the due date - no nil return| Due obligation                      |
+| XMECL0000000037            | A multiple fulfilled obligations, including one before the due date - no nil return| Partially paid, paid and overdue                     |
 | XMECL0000000404            | No obligations (404)                                                                      | No financial data (404)                            |
 | XMECL0000000500            | Internal server error response (500)                                                      | Internal server error response (500)               |
 | XMECL0000000400            | Bad request response (400)                                                                | Bad request response (400)                         |

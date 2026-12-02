@@ -99,7 +99,7 @@ object FinancialStubData {
     Some(
       Seq(
         DocumentDetails(
-          chargeReferenceNumber = Some("XMECL0000000036"),
+          chargeReferenceNumber = Some("XMECL0000000037"),
           contractObjectNumber = Some(contractObjectNumber),
           contractObjectType = Some(contractObjectType),
           documentClearedAmount = Some(8000),

@@ -542,12 +542,12 @@ object FinancialStubDataHip {
               LineItemDetails(
                 amount = Some(2400),
                 chargeDescription = Some(eclReturn),
-                clearingDate = Some(LocalDate.of(currentTaxYear.startYear, 1, 10).toString),
+                clearingDate = Some(LocalDate.of(currentTaxYear.startYear, 6, 8).toString),
                 clearingDocument = Some(""),
                 clearingReason = Some(incomingPayment),
-                periodFromDate = Some(periodFrom(currentTaxYear.startYear).toString),
-                periodKey = Some(periodKey(currentTaxYear)),
-                periodToDate = Some(periodTo(currentTaxYear.startYear).toString),
+                periodFromDate = Some(periodFrom(previousTaxYear.startYear).toString),
+                periodKey = Some(periodKey(previousTaxYear)),
+                periodToDate = Some(periodTo(previousTaxYear.startYear).toString),
                 netDueDate = Some(netDueDate(currentTaxYear.startYear).toString),
                 mainTransaction = Some("0060"),
                 subTransaction = Some("0100")
