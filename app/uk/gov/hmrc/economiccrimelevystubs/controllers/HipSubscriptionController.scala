@@ -64,6 +64,7 @@ class HipSubscriptionController @Inject() (
     eclRegistrationReference.takeRight(3) match {
       case "001" => Ok(Json.toJson(GetSubscriptionData.hipValidIndividualSubscription(eclRegistrationReference)))
       case "007" => Ok(Json.toJson(GetSubscriptionData.hipValidIndividualSubscription(eclRegistrationReference)))
+      case "037" => Ok(Json.toJson(GetSubscriptionData.hipValidIndividualSubscription(eclRegistrationReference)))
       case "002" => Ok(Json.toJson(GetSubscriptionData.hipValidOrganisationSubscription(eclRegistrationReference)))
       case "018" => Ok(Json.toJson(GetSubscriptionData.hipValidOrganisationSubscription(eclRegistrationReference)))
       case "400" =>
