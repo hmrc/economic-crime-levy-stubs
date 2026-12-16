@@ -99,7 +99,7 @@ object FinancialStubData {
     Some(
       Seq(
         DocumentDetails(
-          chargeReferenceNumber = Some("XMECL0000000036"),
+          chargeReferenceNumber = Some("XMECL0000000037"),
           contractObjectNumber = Some(contractObjectNumber),
           contractObjectType = Some(contractObjectType),
           documentClearedAmount = Some(8000),
@@ -121,7 +121,7 @@ object FinancialStubData {
                 periodFromDate = Some(periodFrom(previousTaxYear.startYear).toString),
                 periodKey = Some(periodKey(previousTaxYear)),
                 periodToDate = Some(periodTo(previousTaxYear.startYear).toString),
-                netDueDate =  Some(netDueDate().toString),
+                netDueDate = Some(netDueDate().toString),
                 mainTransaction = Some("6220"),
                 subTransaction = Some("3410")
               )

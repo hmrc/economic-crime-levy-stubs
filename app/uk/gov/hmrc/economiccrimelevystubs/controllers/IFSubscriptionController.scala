@@ -63,6 +63,7 @@ class IFSubscriptionController @Inject() (
     eclRegistrationReference.takeRight(3) match {
       case "001" => Ok(Json.toJson(GetSubscriptionData.validIndividualSubscription(eclRegistrationReference)))
       case "007" => Ok(Json.toJson(GetSubscriptionData.validIndividualSubscription(eclRegistrationReference)))
+      case "037" => Ok(Json.toJson(GetSubscriptionData.validIndividualSubscription(eclRegistrationReference)))
       case "002" => Ok(Json.toJson(GetSubscriptionData.validOrganisationSubscription(eclRegistrationReference)))
       case "018" => Ok(Json.toJson(GetSubscriptionData.validOrganisationSubscription(eclRegistrationReference)))
       case "400" =>
